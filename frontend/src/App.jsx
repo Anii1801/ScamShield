@@ -55,7 +55,7 @@ export default function App() {
     setLoading(true)
     setResult(null)
     try {
-      const res = await axios.post("http://127.0.0.1:5000/predict", { text })
+      const res = await axios.post("https://scamshield-zkiw.onrender.com/predict", { text })
       setResult(res.data)
       setHistory(prev => [
         { text, ...res.data, time: new Date().toLocaleTimeString() },
@@ -72,7 +72,7 @@ export default function App() {
     setCallLoading(true)
     setCallResult(null)
     try {
-      const res = await axios.post("http://127.0.0.1:5000/check-number", { number: phone })
+      const res = await axios.post("https://scamshield-zkiw.onrender.com/check-number", { number: phone })
       setCallResult(res.data)
     } catch {
       setCallResult({ error: "Cannot connect to backend." })
@@ -92,7 +92,7 @@ export default function App() {
       setOcrLoading(true)
 
       try {
-        const res = await axios.post("http://127.0.0.1:5000/scan-image", { image: base64 })
+        const res = await axios.post("https://scamshield-zkiw.onrender.com/scan-image", { image: base64 })
         setOcrResult(res.data)
         if (res.data.prediction) {
           setHistory(prev => [
@@ -219,7 +219,7 @@ export default function App() {
     setIncomingCall(false)
     setCallSimLoading(true)
     try {
-      const res = await axios.post("http://127.0.0.1:5000/check-number", { number: simNumber })
+      const res = await axios.post("https://scamshield-zkiw.onrender.com/check-number", { number: simNumber })
       setCallSimResult(res.data)
     } catch {
       setCallSimResult({ error: "Cannot connect to backend." })
@@ -232,7 +232,7 @@ export default function App() {
   setUrlLoading(true)
   setUrlResult(null)
   try {
-    const res = await axios.post("http://127.0.0.1:5000/analyze-url", { url: urlInput })
+    const res = await axios.post("https://scamshield-zkiw.onrender.com/analyze-url", { url: urlInput })
     setUrlResult(res.data)
   } catch {
     setUrlResult({ error: "Cannot connect to backend." })
